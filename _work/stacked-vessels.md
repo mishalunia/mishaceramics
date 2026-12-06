@@ -1,6 +1,6 @@
 ---
 title: Stacked Vessels
-order: 6
+order: 3
 image: stacked-vessels.jpg
 alt: "A dark two-handled pot stacked on a pale stoneware vessel, with bowls and a cup on a dark table"
 ---
