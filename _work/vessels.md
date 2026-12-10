@@ -13,4 +13,4 @@ process:
   - src: vessels/process-07.jpg
     alt: "Studio floor beside the wheel, puppy looking up"
 ---
-Vessel in stoneware and earthenware. Thrown in sections and coiled, each with its own weight and silhouette. Made in the studio, to be lived with.
+Vessel in stoneware and earthenware. Thrown in sections and coiled, each with its own weight and silhouette. Glazed in a custom mix: Amaco clear tinted with red iron oxide for the honey-amber colour. Made in the studio, to be lived with.
