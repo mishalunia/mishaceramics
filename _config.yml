@@ -8,6 +8,9 @@ collections:
   work:
     output: true
     permalink: /work/:name
+  # One file per piece in _archive/ shows on the Ceramics Archive page (no page of its own)
+  archive:
+    output: false
 
 defaults:
   - scope:
@@ -26,5 +29,6 @@ gallery_tiles: 14
 
 exclude:
   - README.md
+  - _archive/README.md
   - Gemfile
   - Gemfile.lock

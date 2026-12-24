@@ -1,6 +1,6 @@
 ---
 title: Skull
-order: 4
+order: 6
 image: skull.jpg
 alt: "Terracotta skull on a work board beside a plastic skull model, with clay scraps"
 process:

@@ -1,6 +1,6 @@
 ---
 title: Horse
-order: 6
+order: 7
 image: horse.jpg
 alt: "Terracotta horse standing on a studio table"
 process:

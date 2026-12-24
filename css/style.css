@@ -160,7 +160,7 @@ body.content:not(.work) #content {
 }
 
 body.work #content {
-  padding-top: 36px;
+  padding-top: 58px; /* clears the top band */
 }
 
 body.gallery #content {
@@ -209,6 +209,182 @@ body.gallery #content {
 
 .asset .black::after {
   content: "coming soon";
+}
+
+/* Ceramics Archive: an exhibition wall. Oversized type, photos laid across it,
+   typewriter labels numbered down the page. A page of its own (bare layout). */
+body.bare.archive {
+  background: #f1ece2;
+  color: #141414;
+  counter-reset: piece;
+}
+
+body.bare #content {
+  margin-left: 0;
+  padding: 56px 5% 0;
+  min-height: 0;
+}
+
+.archive-title {
+  font-family: "Syne", sans-serif;
+  font-weight: 800;
+  font-size: 10vw;
+  line-height: 0.8;
+  letter-spacing: -0.05em;
+  color: #141414;
+  margin: 0;
+}
+
+.archive-title em {
+  display: block;
+  margin-left: 22%;
+  font-family: "Fraunces", Georgia, serif;
+  font-weight: 300;
+  font-style: italic;
+  letter-spacing: -0.03em;
+}
+
+.archive-intro,
+.archive-piece figcaption {
+  font-family: "Space Mono", ui-monospace, monospace;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #141414;
+}
+
+.archive-intro {
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  max-width: 260px;
+  margin: 22px 0 0 48%;
+}
+
+/* "practice journal": a big italic line set to the right */
+.archive-section {
+  font-family: "Fraunces", Georgia, serif;
+  font-style: italic;
+  font-weight: 300;
+  font-size: 7vw;
+  line-height: 0.9;
+  letter-spacing: -0.03em;
+  text-align: left;
+  color: #141414;
+  margin: 2vw 0 0 38%;
+}
+
+/* Pieces sit loose on a repeating 3-step pattern; only the type overlaps them, sliding over the top photos.
+   They blend into the wall (multiply), and the one you hover comes to the front. */
+.archive-grid {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  margin-top: -10vw;
+  padding-bottom: 12vw;
+}
+
+.archive-piece {
+  position: relative;
+  margin: 0;
+  counter-increment: piece;
+  transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.archive-piece:nth-child(3n + 1) { width: 36%; margin-left: 8%; z-index: 1; }
+.archive-piece:nth-child(3n + 2) { width: 25%; margin-left: 8%; margin-top: 22%; z-index: 3; }
+.archive-piece:nth-child(3n + 3) { width: 33%; margin-left: 52%; margin-top: 4%; z-index: 2; }
+
+.archive-piece:hover {
+  z-index: 10;
+  transform: translateY(-6px);
+}
+
+.archive-piece img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  mix-blend-mode: multiply;
+  transition: mix-blend-mode 0.3s;
+}
+
+.archive-piece:hover img {
+  mix-blend-mode: normal;
+}
+
+/* labels sit on a scrap of wall colour, so they read even where they cross a photo */
+.archive-piece figcaption {
+  display: inline-block;
+  margin-top: 8px;
+  padding: 3px 6px 3px 0;
+  background: #f1ece2;
+}
+
+.archive-piece figcaption::before {
+  content: "(" counter(piece, decimal-leading-zero) ") ";
+}
+
+/* the type sits on top of the photos that slide under it */
+.archive-title,
+.archive-intro,
+.archive-section {
+  position: relative;
+  z-index: 5;
+  pointer-events: none;
+}
+
+.archive-section {
+  margin-bottom: -2.5vw;
+}
+
+.archive-section + .archive-grid {
+  margin-top: 0;
+}
+
+@media (max-width: 767px) {
+  body.bare #content {
+    padding: 40px 18px 0;
+  }
+
+  .archive-title {
+    font-size: 15vw;
+  }
+
+  .archive-title em,
+  .archive-intro {
+    margin-left: 8%;
+  }
+
+  .archive-section {
+    font-size: 12vw;
+    margin-top: 24px;
+  }
+
+  /* phones: one loose column that zig-zags left and right */
+  .archive-grid {
+    display: flex;
+    flex-direction: column;
+    flex-wrap: nowrap;
+    gap: 44px;
+    padding-bottom: 64px;
+  }
+
+  .archive-piece:nth-child(n) {
+    width: 76%;
+    margin: 0;
+  }
+
+  .archive-piece:nth-child(even) {
+    align-self: flex-end;
+  }
+
+  .archive-grid {
+    margin-top: -6vw;
+  }
+
+  .archive-section {
+    margin-bottom: -36px;
+  }
 }
 
 .work-page {
@@ -294,9 +470,21 @@ body.work .back-link {
   gap: 10px;
 }
 
+/* A solid band across the top of the page area, so the cart never sits on top of scrolled content */
+.site::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: var(--sidebar);
+  right: 0;
+  height: 58px;
+  background: var(--bg);
+  z-index: 30;
+}
+
 .cart-btn {
   position: fixed;
-  top: 18px;
+  top: 12px;
   right: 18px;
   z-index: 40;
   width: 40px;
@@ -727,6 +915,11 @@ body.product .back-link {
     top: 8px;
     right: 8px;
     z-index: 41;
+  }
+
+  /* phones already have the sticky bar with the logo */
+  .site::before {
+    display: none;
   }
 
   #content {

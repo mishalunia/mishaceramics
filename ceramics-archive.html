@@ -1,0 +1,32 @@
+---
+title: Ceramics Archive
+layout: bare
+body_class: archive
+---
+      <link rel="preconnect" href="https://fonts.googleapis.com" />
+      <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+      <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Syne:wght@800&family=Fraunces:ital,opsz,wght@1,9..144,300&family=Space+Mono&display=swap" />
+      <h1 class="archive-title">CERAMICS<em>archive</em></h1>
+      <p class="archive-intro">Pieces that didn't make it into the gallery.</p>
+      {%- assign all = site.archive | sort: "order" %}
+      {%- assign pieces = all | where_exp: "p", "p.section != 'practice'" %}
+      {%- assign practice = all | where: "section", "practice" %}
+      <div class="archive-grid">
+        {%- for piece in pieces %}
+        <figure class="archive-piece">
+          <img src="{{ '/images/archive/' | append: piece.image | relative_url }}" alt="{{ piece.alt | escape }}" loading="lazy" />
+          <figcaption>{{ piece.title }}</figcaption>
+        </figure>
+        {%- endfor %}
+      </div>
+      {%- if practice.size > 0 %}
+      <h2 class="archive-section">practice journal</h2>
+      <div class="archive-grid">
+        {%- for piece in practice %}
+        <figure class="archive-piece">
+          <img src="{{ '/images/archive/' | append: piece.image | relative_url }}" alt="{{ piece.alt | escape }}" loading="lazy" />
+          <figcaption>{{ piece.title }}</figcaption>
+        </figure>
+        {%- endfor %}
+      </div>
+      {%- endif %}
