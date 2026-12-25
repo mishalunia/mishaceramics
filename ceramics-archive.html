@@ -6,6 +6,7 @@ body_class: archive
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;700&family=Instrument+Serif:ital@0;1&display=swap" />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+Antique:wght@400&display=swap" />
 <style>
   body.bare.archive { background: #1d2420; color: #f1f0e4; }
   body.bare.archive #content { padding: 0; }
@@ -15,9 +16,7 @@ body_class: archive
   .archive-heading .word span { display: inline-block; }
   .archive-heading .word:nth-child(2) { padding-left: .5em; }
   .archive-heading .word:nth-child(2) span:last-child { position: relative; margin-left: .12em; padding-left: .55em; }
-  .archive-heading .word:nth-child(2) span:last-child::before { content: ''; position: absolute; left: 0; top: 52%; width: .42em; height: 1px; background: currentColor; }
   .archive-heading .word:nth-child(2) span:last-child { padding-left: 1em; }
-  .archive-heading .word:nth-child(2) span:last-child::before { width: .85em; }
   .archive-heading .word:first-child span:nth-child(1) { position: relative; top: .05em; }
   .archive-heading .word:first-child span:nth-child(2) { position: relative; top: -.04em; margin-left: .04em; }
   .archive-heading .word:first-child span:nth-child(3) { position: relative; top: .09em; margin-left: .06em; }
@@ -26,6 +25,11 @@ body_class: archive
   .archive-heading .word:nth-child(2) span:nth-child(2) { position: relative; top: -.06em; margin-left: .05em; }
   .archive-heading .word:nth-child(2) span:nth-child(3) { position: relative; top: .06em; margin-left: .06em; }
   .archive-heading .word:nth-child(2) span:nth-child(4) { top: -.03em; }
+  .archive-heading .word span { font-family: 'DM Sans',sans-serif !important; font-style: normal !important; font-weight: 700 !important; -webkit-text-stroke: 0 !important; }
+  .archive-heading { font-size: clamp(40px,11vw,160px); }
+  .archive-heading .word span { font-family: 'Zen Kaku Gothic Antique',sans-serif !important; font-size: 1em !important; line-height: 1 !important; vertical-align: baseline; font-style: normal !important; font-weight: 400 !important; transform: none !important; position: static !important; margin-left: 0 !important; top: auto !important; }
+  .archive-heading .word:nth-child(2) span:last-child { padding-left: .5em; }
+  .archive-heading .word:first-child span:not(:last-child) { margin-right: .3em; }
   .archive-heading .word span:nth-child(2n) { transform: scaleY(1.2); transform-origin: bottom; }
   .archive-heading .word span:nth-child(3n) { font-family: 'Instrument Serif',serif; font-weight: 400; font-style: italic; transform: scaleX(.85); }
   .archive-heading .word:first-child span:nth-child(3),
@@ -48,7 +52,7 @@ body_class: archive
   .archive-footer a { color: inherit; }
   @media (max-width: 700px) {
     .archive-hero { padding-top: 12vw; }
-    .archive-heading { font-size: min(9vw,70px); }
+    .archive-heading { font-size: 11vw; }
     .archive-collection { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 25px; }
     .archive-collection figure:nth-child(n) { grid-column: auto; margin-top: 0; }
     .archive-collection figure:nth-child(even) { margin-top: 60px; }
