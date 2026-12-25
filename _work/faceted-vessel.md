@@ -1,6 +1,6 @@
 ---
 title: Faceted Vessel
-order: 4
+order: 7
 image: faceted-vessel.jpg
 alt: "Faceted vessel in glossy brown and black glaze, holding a small bunch of flowers, on a wooden table in warm light"
 process:
