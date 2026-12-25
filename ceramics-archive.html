@@ -6,7 +6,7 @@ body_class: archive
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;700&family=Instrument+Serif:ital@0;1&display=swap" />
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+Antique:wght@400&display=swap" />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+Antique:wght@300;400&display=swap" />
 <style>
   body.bare.archive { background: #1d2420; color: #f1f0e4; }
   body.bare.archive #content { padding: 0; }
@@ -65,6 +65,11 @@ body_class: archive
   .archive-heading .word:first-child { grid-column: 1; grid-row: 1; }
   .archive-heading .word:nth-child(2) { grid-column: 2; grid-row: 1; }
   .archive-heading .archive-word { grid-column: 3; grid-row: 1; }
+  .archive-heading { font-size: clamp(30px,7vw,110px); align-items: last baseline; }
+  .archive-heading .archive-word { font-size: .42em; }
+  .archive-heading .word span { font-weight: 300 !important; margin: 0 .22em 0 0 !important; padding: 0 !important; }
+  .archive-heading .word:nth-child(2) { padding-left: 0; }
+  .archive-heading .word:nth-child(2) span:last-child { margin-right: 0 !important; }
   @media (max-width: 700px) {
     .archive-heading { font-size: clamp(36px,12vw,84px); grid-template-rows: auto auto; }
     .archive-heading .archive-word { grid-column: 1 / -1; grid-row: 2; font-size: clamp(20px,5.625vw,39px); margin-top: .25em; }
