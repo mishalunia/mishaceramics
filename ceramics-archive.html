@@ -46,7 +46,7 @@ body_class: archive
   .archive-collection img { width: 100%; height: auto; filter: saturate(.8); }
   .archive-collection figcaption { margin-top: 10px; border-top: 1px solid #d4df9a; padding-top: 10px; }
   .archive-collection figcaption::before { content: counter(archive-piece, decimal-leading-zero) ' / '; }
-  .archive-journal { grid-column: 1 / -1; margin-top: 6vw; border-top: 1px solid #d4df9a; color: #f1f0e4; font: italic 400 clamp(38px,6vw,90px) 'Instrument Serif',serif; }
+  .archive-journal { grid-column: 1 / -1; margin-top: 6vw; border-top: 1px solid #d4df9a; color: rgba(241,240,228,.72); font: italic 400 clamp(10.8px,2.7vw,38.88px) 'Instrument Serif',serif; }
   .archive-journal span { font-size: inherit; }
   .archive-footer { display: flex; justify-content: space-between; gap: 20px; border-top: 1px solid #d4df9a; padding: 30px 4vw 60px; }
   .archive-footer a { color: inherit; }
@@ -58,6 +58,11 @@ body_class: archive
     .archive-collection figure:nth-child(even) { margin-top: 60px; }
     .archive-journal { grid-column: 1 / -1; }
   }
+  .archive-heading { grid-template-columns: max-content max-content minmax(0,1fr); grid-template-rows: auto; column-gap: 0; font-size: clamp(20px,5vw,72px); }
+  .archive-heading .word:first-child { grid-column: 1; grid-row: 1; }
+  .archive-heading .word:nth-child(2) { grid-column: 2; grid-row: 1; }
+  .archive-heading .archive-word { grid-column: 3; grid-row: 1; }
+  @media (max-width: 700px) { .archive-heading { font-size: 4.8vw; } .archive-journal { font-size: 2.592vw; } }
 </style>
 <header class="archive-hero">
   <h1 class="archive-heading" aria-label="Ceramics archive"><span class="word" aria-hidden="true"><span>C</span><span>E</span><span>R</span><span>A</span></span><span class="word" aria-hidden="true"><span>M</span><span>I</span><span>C</span><span>S</span></span><span class="archive-word" aria-hidden="true"><span class="archive-opening">arch</span>ive</span></h1>
