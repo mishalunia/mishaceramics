@@ -3,30 +3,74 @@ title: Ceramics Archive
 layout: bare
 body_class: archive
 ---
-      <link rel="preconnect" href="https://fonts.googleapis.com" />
-      <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-      <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Syne:wght@800&family=Fraunces:ital,opsz,wght@1,9..144,300&family=Space+Mono&display=swap" />
-      <h1 class="archive-title">CERAMICS<em>archive</em></h1>
-      <p class="archive-intro">Pieces that didn't make it into the gallery.</p>
-      {%- assign all = site.archive | sort: "order" %}
-      {%- assign pieces = all | where_exp: "p", "p.section != 'practice'" %}
-      {%- assign practice = all | where: "section", "practice" %}
-      <div class="archive-grid">
-        {%- for piece in pieces %}
-        <figure class="archive-piece">
-          <img src="{{ '/images/archive/' | append: piece.image | relative_url }}" alt="{{ piece.alt | escape }}" loading="lazy" />
-          <figcaption>{{ piece.title }}</figcaption>
-        </figure>
-        {%- endfor %}
-      </div>
-      {%- if practice.size > 0 %}
-      <h2 class="archive-section">practice journal</h2>
-      <div class="archive-grid">
-        {%- for piece in practice %}
-        <figure class="archive-piece">
-          <img src="{{ '/images/archive/' | append: piece.image | relative_url }}" alt="{{ piece.alt | escape }}" loading="lazy" />
-          <figcaption>{{ piece.title }}</figcaption>
-        </figure>
-        {%- endfor %}
-      </div>
-      {%- endif %}
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;700&family=Instrument+Serif:ital@0;1&display=swap" />
+<style>
+  body.bare.archive { background: #1d2420; color: #f1f0e4; }
+  body.bare.archive #content { padding: 0; }
+  .archive-hero { padding: 7vw 4vw 5vw; }
+  .archive-heading { position: relative; display: grid; grid-template-columns: minmax(0,1fr) auto; grid-template-rows: auto auto; align-items: center; column-gap: .14em; width: 100%; margin: 0; color: #f1f0e4; font: 700 clamp(38px,12vw,160px)/.8 'DM Sans',sans-serif; letter-spacing: -.025em; }
+  .archive-heading .word { grid-column: 1; display: block; line-height: 1; white-space: nowrap; }
+  .archive-heading .word span { display: inline-block; }
+  .archive-heading .word:nth-child(2) { padding-left: .5em; }
+  .archive-heading .word:nth-child(2) span:last-child { position: relative; margin-left: .12em; padding-left: .55em; }
+  .archive-heading .word:nth-child(2) span:last-child::before { content: ''; position: absolute; left: 0; top: 52%; width: .42em; height: 1px; background: currentColor; }
+  .archive-heading .word:nth-child(2) span:last-child { padding-left: 1em; }
+  .archive-heading .word:nth-child(2) span:last-child::before { width: .85em; }
+  .archive-heading .word:first-child span:nth-child(1) { position: relative; top: .05em; }
+  .archive-heading .word:first-child span:nth-child(2) { position: relative; top: -.04em; margin-left: .04em; }
+  .archive-heading .word:first-child span:nth-child(3) { position: relative; top: .09em; margin-left: .06em; }
+  .archive-heading .word:first-child span:nth-child(4) { position: relative; top: -.02em; margin-left: .03em; }
+  .archive-heading .word:nth-child(2) span:nth-child(1) { position: relative; top: .03em; }
+  .archive-heading .word:nth-child(2) span:nth-child(2) { position: relative; top: -.06em; margin-left: .05em; }
+  .archive-heading .word:nth-child(2) span:nth-child(3) { position: relative; top: .06em; margin-left: .06em; }
+  .archive-heading .word:nth-child(2) span:nth-child(4) { top: -.03em; }
+  .archive-heading .word span:nth-child(2n) { transform: scaleY(1.2); transform-origin: bottom; }
+  .archive-heading .word span:nth-child(3n) { font-family: 'Instrument Serif',serif; font-weight: 400; font-style: italic; transform: scaleX(.85); }
+  .archive-heading .word:first-child span:nth-child(3),
+  .archive-heading .word:nth-child(2) span:nth-child(3) { font-family: 'Instrument Serif',serif; font-weight: 400; font-style: italic; transform: scaleX(.68); -webkit-text-stroke: 2px #1d2420; }
+  .archive-heading .archive-word { grid-column: 2; grid-row: 1 / 3; justify-self: end; color: #d4df9a; font: italic 400 .54em/.85 'Instrument Serif',serif; letter-spacing: .6em; white-space: nowrap; }
+  .archive-heading .archive-word .archive-opening { letter-spacing: .22em; }
+  .archive-description, .archive-collection figcaption, .archive-footer { font: 400 12px/1.5 'DM Mono',monospace; text-transform: uppercase; }
+  .archive-description { margin-top: 2rem; }
+  .archive-collection { padding: 0 4vw 8vw; display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 2vw; counter-reset: archive-piece; }
+  .archive-collection figure { margin: 0; counter-increment: archive-piece; }
+  .archive-collection figure:nth-child(2) { margin-top: 12vw; }
+  .archive-collection figure:nth-child(4) { grid-column: 2; margin-top: 5vw; }
+  .archive-collection figure:nth-child(5) { margin-top: 15vw; }
+  .archive-collection img { width: 100%; height: auto; filter: saturate(.8); }
+  .archive-collection figcaption { margin-top: 10px; border-top: 1px solid #d4df9a; padding-top: 10px; }
+  .archive-collection figcaption::before { content: counter(archive-piece, decimal-leading-zero) ' / '; }
+  .archive-journal { grid-column: 1 / -1; margin-top: 6vw; border-top: 1px solid #d4df9a; color: #f1f0e4; font: italic 400 clamp(28px,3.5vw,48px) 'Instrument Serif',serif; }
+  .archive-journal span { font-size: clamp(50px,8vw,120px); }
+  .archive-footer { display: flex; justify-content: space-between; gap: 20px; border-top: 1px solid #d4df9a; padding: 30px 4vw 60px; }
+  .archive-footer a { color: inherit; }
+  @media (max-width: 700px) {
+    .archive-hero { padding-top: 12vw; }
+    .archive-heading { font-size: min(9vw,70px); }
+    .archive-collection { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 25px; }
+    .archive-collection figure:nth-child(n) { grid-column: auto; margin-top: 0; }
+    .archive-collection figure:nth-child(even) { margin-top: 60px; }
+    .archive-journal { grid-column: 1 / -1; }
+  }
+</style>
+<header class="archive-hero">
+  <h1 class="archive-heading" aria-label="Ceramics archive"><span class="word" aria-hidden="true"><span>C</span><span>E</span><span>R</span><span>A</span></span><span class="word" aria-hidden="true"><span>M</span><span>I</span><span>C</span><span>S</span></span><span class="archive-word" aria-hidden="true"><span class="archive-opening">arch</span>ive</span></h1>
+  <p class="archive-description">Pieces that didn't make it into the gallery.<br />Experiments, objects, practice.</p>
+</header>
+{%- assign all = site.archive | sort: "order" %}
+{%- assign pieces = all | where_exp: "p", "p.section != 'practice'" %}
+{%- assign practice = all | where: "section", "practice" %}
+<div class="archive-collection">
+  {%- for piece in pieces %}
+  <figure><img src="{{ '/images/archive/' | append: piece.image | relative_url }}" alt="{{ piece.alt | escape }}" loading="lazy" /><figcaption>{{ piece.title }}</figcaption></figure>
+  {%- endfor %}
+  {%- if practice.size > 0 %}
+  <h2 class="archive-journal">practice <span>journal</span></h2>
+  {%- for piece in practice %}
+  <figure><img src="{{ '/images/archive/' | append: piece.image | relative_url }}" alt="{{ piece.alt | escape }}" loading="lazy" /><figcaption>{{ piece.title }}</figcaption></figure>
+  {%- endfor %}
+  {%- endif %}
+</div>
+<footer class="archive-footer"><span>Misha Ceramics</span><a href="{{ '/' | relative_url }}">Main site</a></footer>
