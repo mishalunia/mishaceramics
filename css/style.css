@@ -855,10 +855,6 @@ body.product .back-link {
 }
 
 @media (max-width: 767px) {
-  .archive-menu-item {
-    display: none;
-  }
-
   .nav-wrapper {
     display: none;
     width: 100%;
