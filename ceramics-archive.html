@@ -56,6 +56,7 @@ body_class: archive
     .archive-collection { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 25px; }
     .archive-collection figure:nth-child(n) { grid-column: auto; margin-top: 0; }
     .archive-collection figure:nth-child(even) { margin-top: 60px; }
+    .archive-collection figcaption { font-size: 8px; }
     .archive-journal { grid-column: 1 / -1; }
   }
   .archive-heading { grid-template-columns: max-content max-content minmax(0,1fr); grid-template-rows: auto; column-gap: 0; font-size: clamp(20px,5vw,72px); }
@@ -63,8 +64,8 @@ body_class: archive
   .archive-heading .word:nth-child(2) { grid-column: 2; grid-row: 1; }
   .archive-heading .archive-word { grid-column: 3; grid-row: 1; }
   @media (max-width: 700px) {
-    .archive-heading { font-size: clamp(24px,7.5vw,52px); grid-template-rows: auto auto; }
-    .archive-heading .archive-word { grid-column: 1 / -1; grid-row: 2; font-size: .75em; margin-top: .25em; }
+    .archive-heading { font-size: clamp(36px,12vw,84px); grid-template-rows: auto auto; }
+    .archive-heading .archive-word { grid-column: 1 / -1; grid-row: 2; font-size: clamp(20px,5.625vw,39px); margin-top: .25em; }
     .archive-journal { font-size: clamp(20px,5.625vw,39px); }
   }
 </style>
